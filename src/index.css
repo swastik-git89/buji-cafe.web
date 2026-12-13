@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans bg-cream-100 text-coffee-700 antialiased;
+}
+
+/* Paper texture + coffee-ring background */
+.paper-bg {
+  background-color: #f6ede0;
+  background-image: radial-gradient(#e3cfaf22 1px, transparent 1.5px),
+    radial-gradient(#c4673f14 1px, transparent 1.5px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 32px 32px, 48px 48px, 240px 240px;
+}
+
+/* ---- Day / Evening mode ---- */
+.night .paper-bg {
+  background-color: #2a1810;
+  background-image: radial-gradient(#f5c97b18 1px, transparent 1.5px),
+    radial-gradient(#c4673f1e 1px, transparent 1.5px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+.night .theme-body {
+  @apply text-cream-200;
+}
+
+.night .theme-card {
+  @apply bg-coffee-800 text-cream-200 border-glow/25;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.night .theme-card-strong {
+  @apply bg-coffee-700 text-cream-200 border-glow/30;
+}
+
+.night .theme-heading {
+  @apply text-cream-100;
+}
+
+.night .theme-muted {
+  @apply text-cream-200/70;
+}
+
+.night .theme-header {
+  @apply bg-coffee-800/95 border-b border-glow/25;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Fairy lights: a soft warm glow that hangs in the corners of the screen */
+.night .fairy-lights {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.night .fairy-lights::before,
+.night .fairy-lights::after {
+  content: '';
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(245, 201, 123, 0.22) 0%,
+    rgba(196, 103, 63, 0.1) 45%,
+    transparent 70%
+  );
+  animation: fairy-pulse 5s ease-in-out infinite alternate;
+}
+
+.night .fairy-lights::before {
+  top: -120px;
+  left: -100px;
+}
+
+.night .fairy-lights::after {
+  top: -90px;
+  right: -110px;
+  animation-delay: 2.5s;
+}
+
+@keyframes fairy-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* ---- Steam rising from the hero cup ---- */
+.steam {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 10px;
+  height: 56px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.65)
+  );
+  filter: blur(6px);
+  opacity: 0;
+  transform-origin: bottom center;
+  animation: steam-rise 3.6s ease-in-out infinite;
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scaleX(0.7) rotate(0deg);
+  }
+  25% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-46px) scaleX(1.5) rotate(9deg);
+  }
+}
+
+/* ---- Scroll fade-in ---- */
+.fade-section {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+
+.fade-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Scroll cup fill ---- */
+.scroll-cup-fill {
+  transition: height 0.15s linear;
+}
+
+/* ---- Polaroid gallery ---- */
+.polaroid {
+  @apply relative bg-white p-2.5 pb-14 rounded-sm shadow-lg border border-black/5;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(74, 46, 34, 0.28);
+  z-index: 10;
+}
+
+.polaroid-flip {
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.polaroid.is-flipped .polaroid-flip {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.polaroid-back {
+  transform: rotateY(180deg);
+}
+
+.pinned {
+  @apply absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full shadow;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .steam,
+  .fairy-lights::before,
+  .fairy-lights::after {
+    animation: none !important;
+  }
+
+  .fade-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .polaroid,
+  .polaroid-flip {
+    transition: none;
+  }
+}
